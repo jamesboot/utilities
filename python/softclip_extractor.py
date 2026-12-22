@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# Purpose: Extract soft-clipped sequences from a BAM
+# Inputs:  BAM file, output folder, minimum clip length
+# Outputs: FASTQ and FASTA of left and right clips, and softclips.tsv
+# Example: python softclip_extractor.py reads.bam clips/ 10
 
 import pysam
 import sys

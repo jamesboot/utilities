@@ -1,3 +1,8 @@
+# Purpose: Combine single-sample VCFs into one table
+# Inputs:  folder ending in / and a file pattern, both quoted
+# Outputs: All_Samples_VCF.csv in the current folder
+# Example: python concat_vcf.py 'vcfs/' '*.vcf'
+
 import pandas as pd
 import io
 import os

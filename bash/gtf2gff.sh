@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# Purpose: Convert a GTF to GFF with gffread
+# Inputs:  GTF file
+# Outputs: GFF file
+# Example: bash gtf2gff.sh genes.gtf genes.gff
 
 # gtf2gff.sh
 # Script to convert GTF files to GFF format using StringTie

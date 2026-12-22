@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# Purpose: Count reads in a BAM whose CIGAR string matches a pattern
+# Inputs:  BAM file and CIGAR string
+# Outputs: count on screen
+# Example: bash count_cigar.sh reads.bam 76M
 
 set -euo pipefail
 

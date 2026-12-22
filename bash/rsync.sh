@@ -1,6 +1,8 @@
-# Script for copying files on NEMO using rysnc
-
 #!/bin/bash
+# Purpose: Copy a file with rsync as a SLURM job
+# Inputs:  source and destination, set inside the script
+# Outputs: the copied file
+# Example: sbatch rsync.sh
 
 #SBATCH --job-name=move-file
 #SBATCH --ntasks=1
