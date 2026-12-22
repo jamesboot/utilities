@@ -20,3 +20,20 @@ python vcfConcat.py "/nemo/lab/bauerd/home/users/pateld1/250207_DP_BULK_vgp1/res
 
 ### Output
 The script will save to the working directory a CSV file called All_Samples_VCF.csv
+
+## Running the QMUL scripts
+
+The script below was written for QMUL's HPC (Apocrita), which used the SGE scheduler. Its SGE header has been removed, and the settings it asked for are in the table. Module names and `/data/...` paths are still QMUL's, so change those before running.
+
+To run one on a SLURM cluster without editing it:
+
+```bash
+sbatch --partition=ncpu --cpus-per-task=2 --mem=8G --time=24:00:00 \
+  --wrap 'bash fastq_subsamp.sh'
+```
+
+Memory is the total for the job: SGE asked for it per core, SLURM's `--mem` does not. A time of 240 hours was a ceiling, not an estimate.
+
+| Script | Cores | Total memory | Time limit | Array | Needs |
+|---|---|---|---|---|---|
+| fastq_subsamp.sh | 2 | 8G | 240:00:00 | - | - |

@@ -3,16 +3,7 @@
 # Script for subsampling fastq files down to 1 million reads
 # Script should be run in the folder containing the target fastq files
 
-##### Set queue options
-#$ -m bes
-#$ -cwd
-#$ -V
-#$ -pe smp 2
-#$ -l h_vmem=4G
-#$ -l h_rt=240:0:0
-#$ -N fastq-1M-subsample
-#$ -j y
-#####
+# Job settings (cores, memory, time, array size): see README.md
 
 # Sub sample 1M lines (250k reads) from each fastq and rename with 1M-prefix
 for file in $(find . -type f -name '*.fastq.gz' -print);
