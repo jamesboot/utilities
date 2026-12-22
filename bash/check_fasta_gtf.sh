@@ -1,4 +1,8 @@
 #!/bin/bash
+# Purpose: List FASTA sequence names that are missing from a GTF
+# Inputs:  genome FASTA and GTF, gzipped or not
+# Outputs: messages on screen
+# Example: bash check_fasta_gtf.sh genome.fa.gz genes.gtf.gz
 
 # Usage: ./check_fasta_gtf.sh genome.fasta[.gz] annotations.gtf[.gz]
 

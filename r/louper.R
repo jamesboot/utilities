@@ -1,3 +1,8 @@
+# Purpose: Convert a Seurat object to a Loupe file
+# Inputs:  Seurat object saved as .rds or .qs; needs loupeR, and qs for .qs files
+# Outputs: Loupe file
+# Example: source('louper.R'); louper('obj.rds', 'rds', 'out', 'name')
+
 # Create loupeR function
 # Function for creating loupe files from Seurat objects
 louper <- function(file, filetype, outdir, outname) {

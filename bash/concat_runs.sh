@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# Purpose: Merge FASTQs of the same samples from two sequencing runs
+# Inputs:  two samplesheets listing the samples in the same order
+# Outputs: merged FASTQs and samplesheet_concat.csv in the output folder
+# Example: bash concat_runs.sh run1.csv run2.csv merged/
+# Note:    under SLURM, submit it with sbatch --wrap, so it can find samplesheet.sh
 
 # A bash script to concatenate reads from two different samplesheets into a single set of reads.
 # It will save concatenated reads to specified output directory along with new samplesheet.csv
@@ -39,6 +44,8 @@ for i in $(seq 1 ${LINES1}); do
     SAMPLE1=$(sed -n "${i}p" ${SHEET1} | cut -d ',' -f 1)
     R1_1=$(sed -n "${i}p" ${SHEET1} | cut -d ',' -f 2)
     R2_1=$(sed -n "${i}p" ${SHEET1} | cut -d ',' -f 3)
+    # Skip the header line
+    if [[ ${SAMPLE1} == "sample" ]]; then continue; fi
     SAMPLE2=$(sed -n "${i}p" ${SHEET2} | cut -d ',' -f 1)
     R1_2=$(sed -n "${i}p" ${SHEET2} | cut -d ',' -f 2)
     R2_2=$(sed -n "${i}p" ${SHEET2} | cut -d ',' -f 3)
@@ -58,7 +65,7 @@ done
 
 # Now create a new samplesheet with the concatenated reads
 # Use the samplesheet.sh script to create the samplesheet
-bash /nemo/stp/babs/working/bootj/github/utilities/samplesheet.sh -d ${OUTDIR} -o ${OUTDIR}/samplesheet_concat.csv
+bash "$(dirname "${BASH_SOURCE[0]}")/samplesheet.sh" -d ${OUTDIR} -o ${OUTDIR}/samplesheet_concat.csv
 
 # Check if the samplesheet was created successfully
 if [[ ! -f ${OUTDIR}/samplesheet_concat.csv ]]; then

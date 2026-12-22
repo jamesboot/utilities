@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# Purpose: Merge FASTQs of the same sample from different lanes
+# Inputs:  folder of <sample>_*_R1*.fastq.gz and R2 files
+# Outputs: <sample>_R1_001.fastq.gz and R2 in the output folder
+# Example: bash concat_lanes.sh fastq/ merged/
 
 # concat_lanes.sh
 # A bash script that merges R1 and R2 reads of the same sample from different lanes that exist in the same directory.

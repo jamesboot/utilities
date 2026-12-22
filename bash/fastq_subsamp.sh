@@ -1,4 +1,8 @@
 #!/bin/bash 
+# Purpose: Take the first 1 million reads of every FASTQ
+# Inputs:  *.fastq.gz in the current folder and below
+# Outputs: 1M_SubSample/1M-<name>.fastq.gz
+# Example: bash fastq_subsamp.sh
 
 # Script for subsampling fastq files down to 1 million reads
 # Script should be run in the folder containing the target fastq files

@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# Purpose: Remove chosen chromosomes from a BED file
+# Inputs:  BED file and a quoted list of chromosomes
+# Outputs: filtered BED file
+# Example: bash filterBED.sh in.bed out.bed 'chrM chrUn chrEBV'
 
 # Script to filter out specific chromosomes from a BED file
 # Usage: ./filterBED.sh input.bed output.bed "chrM chrUn chrEBV"
